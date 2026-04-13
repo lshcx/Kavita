@@ -445,14 +445,20 @@ public class ArchiveService : IArchiveService
             /// edit metadata without needing to rearchive
 
             var comicInfoPath = Path.ChangeExtension(archivePath, ".xml");
+            _logger.LogDebug("Looking for ComicInfo.xml at {ComicInfoPath} before checking within archive", comicInfoPath);
             if (File.Exists(comicInfoPath))
             {
+                _logger.LogDebug("Found ComicInfo.xml at {ComicInfoPath}, deserializing", comicInfoPath);
                 using var stream = File.OpenRead(comicInfoPath);
                 var info = Deserialize(stream);
                 if (info != null)
                 {
                     return info;
                 }
+            }
+            else
+            {
+                _logger.LogDebug("No ComicInfo.xml found at {ComicInfoPath}, checking within archive", comicInfoPath);
             }
 
             var libraryHandler = CanOpen(archivePath);
