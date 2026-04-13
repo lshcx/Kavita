@@ -40,8 +40,8 @@ jobs:
 
       - name: Build and package all runtimes
         run: |
-          chmod +x [build.sh](http://_vscodecontentref_/4)
-          [build.sh](http://_vscodecontentref_/5)
+          chmod +x build.sh
+          ./build.sh
 
       - name: Upload package artifacts
         uses: actions/upload-artifact@v4
